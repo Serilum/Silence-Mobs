@@ -1,7 +1,7 @@
 package com.serilum.silencemobs.events;
 
-import com.natamus.collective.functions.EntityFunctions;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.EntityFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.silencemobs.config.ConfigHandler;
 import com.serilum.silencemobs.util.Reference;
 import net.minecraft.ChatFormatting;

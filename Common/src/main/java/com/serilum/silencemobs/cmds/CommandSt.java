@@ -2,7 +2,7 @@ package com.serilum.silencemobs.cmds;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.silencemobs.config.ConfigHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -19,14 +19,12 @@ import net.minecraft.world.item.component.CustomData;
 public class CommandSt {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("st")
-			.requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player && (!ConfigHandler.onlyAllowCommandWhenCheatsEnabled || iCommandSender.permissions().hasPermission(Permissions.COMMANDS_ADMIN)))
 			.executes((command) -> {
 				processSilencestick(command);
 				return 1;
 			})
 		);
 		dispatcher.register(Commands.literal("silencestick")
-			.requires((iCommandSender) -> iCommandSender.getEntity() instanceof Player && (!ConfigHandler.onlyAllowCommandWhenCheatsEnabled || iCommandSender.permissions().hasPermission(Permissions.COMMANDS_ADMIN)))
 			.executes((command) -> {
 				processSilencestick(command);
 				return 1;
@@ -37,6 +35,14 @@ public class CommandSt {
 	public static void processSilencestick(CommandContext<CommandSourceStack> command) {
 		CommandSourceStack source = command.getSource();
 		Player player = source.getPlayer();
+		if (player == null) {
+			MessageFunctions.sendTranslatableMessage(source, "collective.shared.message.playeronly", ChatFormatting.RED);
+			return;
+		}
+
+		if (ConfigHandler.onlyAllowCommandWhenCheatsEnabled && !source.permissions().hasPermission(Permissions.COMMANDS_ADMIN)) {
+			return;
+		}
 		
 		if (ConfigHandler.mustHoldStick) {
 			ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);

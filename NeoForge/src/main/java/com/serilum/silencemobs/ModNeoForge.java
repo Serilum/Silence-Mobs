@@ -1,7 +1,7 @@
 package com.serilum.silencemobs;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.silencemobs.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.silencemobs.neoforge.events.NeoForgeEntityEvent;
 import com.serilum.silencemobs.util.Reference;

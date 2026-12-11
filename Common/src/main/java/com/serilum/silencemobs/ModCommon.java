@@ -1,6 +1,6 @@
 package com.serilum.silencemobs;
 
-import com.natamus.collective.translations.ServerTranslationPack;
+import com.serilum.collective.translations.ServerTranslationPack;
 import com.serilum.silencemobs.config.ConfigHandler;
 import com.serilum.silencemobs.util.Reference;
 

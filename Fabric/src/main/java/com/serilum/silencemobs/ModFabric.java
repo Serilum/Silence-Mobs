@@ -1,8 +1,8 @@
 package com.serilum.silencemobs;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.collective.fabric.callbacks.CollectiveEntityEvents;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.collective.fabric.callbacks.CollectiveEntityEvents;
 import com.serilum.silencemobs.cmds.CommandSt;
 import com.serilum.silencemobs.events.SilenceEvent;
 import com.serilum.silencemobs.util.Reference;
