@@ -33,8 +33,8 @@ public class ModFabric implements ModInitializer {
 			CommandSt.register(dispatcher);
 		});
 
-		CollectiveEntityEvents.ON_LIVING_ATTACK.register((Level world, Entity entity, DamageSource damageSource, float damageAmount) -> {
-			return SilenceEvent.onEntityDamage(world, entity, damageSource, damageAmount);
+		CollectiveEntityEvents.ON_LIVING_ATTACK.register((Level level, Entity entity, DamageSource damageSource, float damageAmount) -> {
+			return SilenceEvent.onEntityDamage(level, entity, damageSource, damageAmount);
 		});
 	}
 

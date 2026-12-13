@@ -13,6 +13,7 @@ public class ConfigHandler extends DuskConfig {
 	@Entry public static boolean onlyAllowCommandWhenCheatsEnabled = true;
 	@Entry public static boolean mustHoldStick = true;
 	@Entry public static boolean renameSilencedMobs = true;
+	@Entry public static boolean hideBossBarOfSilencedBosses = false;
 
 	public static void initConfig() {
 		configMetaData.put("onlyAllowCommandWhenCheatsEnabled", Arrays.asList(
@@ -23,6 +24,9 @@ public class ConfigHandler extends DuskConfig {
 		));
 		configMetaData.put("renameSilencedMobs", Arrays.asList(
 			"If enabled, whenever a player hits a non-silenced mob with The Silence Stick it will set their name to 'Silenced Entity'."
+		));
+		configMetaData.put("hideBossBarOfSilencedBosses", Arrays.asList(
+			"If enabled, a silenced wither or ender dragon also hides its boss health bar."
 		));
 
 		DuskConfig.init(Reference.NAME, Reference.MOD_ID, ConfigHandler.class);
