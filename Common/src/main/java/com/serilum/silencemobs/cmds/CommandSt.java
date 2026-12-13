@@ -37,7 +37,7 @@ public class CommandSt {
 		CommandSourceStack source = command.getSource();
 		Player player = source.getPlayer();
 		
-		if (ConfigHandler.mustHoldStick) {
+		if (ConfigHandler.mustHoldStick && !player.isCreative()) {
 			ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
 			if (!held.getItem().equals(Items.STICK)) {
 				MessageFunctions.sendTranslatableMessage(player, "collective.silencemobs.message.mustholdstick", ChatFormatting.DARK_RED);

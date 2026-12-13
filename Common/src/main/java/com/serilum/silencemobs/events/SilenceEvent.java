@@ -1,9 +1,9 @@
 package com.serilum.silencemobs.events;
 
-import com.natamus.collective.functions.EntityFunctions;
 import com.natamus.collective.functions.MessageFunctions;
 import com.serilum.silencemobs.config.ConfigHandler;
 import com.serilum.silencemobs.util.Reference;
+import com.serilum.silencemobs.util.Util;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -18,8 +18,8 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 
 public class SilenceEvent {
-	public static boolean onEntityDamage(Level world, Entity entity, DamageSource damageSource, float damageAmount) {
-		if (world.isClientSide) {
+	public static boolean onEntityDamage(Level level, Entity entity, DamageSource damageSource, float damageAmount) {
+		if (level.isClientSide) {
 			return true;
 		}
 		
@@ -33,30 +33,37 @@ public class SilenceEvent {
 		}
 		
 		Player player = (Player)source;
-		ItemStack mainhand = player.getItemInHand(InteractionHand.MAIN_HAND);
-		if (!mainhand.getItem().equals(Items.STICK)) {
+		ItemStack mainHand = player.getItemInHand(InteractionHand.MAIN_HAND);
+		if (!mainHand.getItem().equals(Items.STICK)) {
 			return true;
 		}
 
 		CompoundTag marker = new CompoundTag();
 		marker.putBoolean("silencestick", true);
 
-		CustomData customData = mainhand.get(DataComponents.CUSTOM_DATA);
+		CustomData customData = mainHand.get(DataComponents.CUSTOM_DATA);
 		if (customData == null || !customData.matchedBy(marker)) {
 			return true;
 		}
-		
-		String defaultname = EntityFunctions.getEntityString(entity).split("\\[")[0].replace("Entity", "");
-		String entityname = "entity";
-		
-		
+
+		if (Util.wasToggledThisTick(entity)) {
+			return false;
+		}
+		Util.rememberToggle(entity);
+
+		String defaultName = Util.getReadableEntityName(entity);
+		String entityName = "entity";
+		String messageName = "entity";
+
 		if (entity.hasCustomName()) {
-			entityname = entity.getCustomName().getString() + " ";
+			entityName = entity.getCustomName().getString();
+			messageName = entityName;
 		}
-		else if (!defaultname.equals("")) {
-			entityname = defaultname;
+		else if (!defaultName.equals("")) {
+			entityName = defaultName;
+			messageName = defaultName.toLowerCase();
 		}
-			
+
 		if (entity.isSilent()) {
 			entity.setSilent(false);
 			if (entity.getTags().contains(Reference.MOD_ID + ".silenced")) {
@@ -71,7 +78,7 @@ public class SilenceEvent {
 				entity.setCustomName(originalName == null ? null : Component.literal(originalName));
 			}
 			if (!ConfigHandler.renameSilencedMobs) {
-				MessageFunctions.sendTranslatableMessage(player, "collective.silencemobs.message.unsilenced", ChatFormatting.DARK_GREEN, entityname.toLowerCase());
+				MessageFunctions.sendTranslatableMessage(player, "collective.silencemobs.message.unsilenced", ChatFormatting.DARK_GREEN, messageName);
 			}
 		}
 		else {
@@ -81,10 +88,10 @@ public class SilenceEvent {
 					entity.addTag(Reference.MOD_ID + ".name." + entity.getCustomName().getString());
 				}
 				entity.addTag(Reference.MOD_ID + ".silenced");
-				entity.setCustomName(MessageFunctions.getTranslatableComponent("collective.silencemobs.gui.silenced", entityname));
+				entity.setCustomName(MessageFunctions.getTranslatableComponent("collective.silencemobs.gui.silenced", entityName));
 			}
 			else {
-				MessageFunctions.sendTranslatableMessage(player, "collective.silencemobs.message.silenced", ChatFormatting.DARK_GREEN, entityname.toLowerCase());
+				MessageFunctions.sendTranslatableMessage(player, "collective.silencemobs.message.silenced", ChatFormatting.DARK_GREEN, messageName);
 			}
 		}
 		
