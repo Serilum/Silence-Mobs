@@ -4,13 +4,13 @@
   "package": "com.serilum.silencemobs.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-
+    "DragonSittingAttackingPhaseMixin",
+    "EndDragonFightMixin",
+    "WitherBossMixin"
   ],
   "client": [
-  
   ],
   "server": [
-
   ],
   "injectors": {
     "defaultRequire": 1
